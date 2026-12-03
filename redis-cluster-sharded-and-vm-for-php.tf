@@ -40,18 +40,18 @@ resource "yandex_vpc_subnet" "subnet-a" {
   v4_cidr_blocks = [local.zone_a_v4_cidr_blocks]
 }
 
-resource "yandex_vpc_subnet" "subnet-b" {
-  description    = "Subnet in the ru-central1-b availability zone"
-  name           = "subnet-b"
-  zone           = "ru-central1-b"
-  network_id     = yandex_vpc_network.redis-and-vm-network.id
-  v4_cidr_blocks = [local.zone_b_v4_cidr_blocks]
-}
-
 resource "yandex_vpc_subnet" "subnet-d" {
   description    = "Subnet in the ru-central1-d availability zone"
   name           = "subnet-d"
   zone           = "ru-central1-d"
+  network_id     = yandex_vpc_network.redis-and-vm-network.id
+  v4_cidr_blocks = [local.zone_b_v4_cidr_blocks]
+}
+
+resource "yandex_vpc_subnet" "subnet-f" {
+  description    = "Subnet in the ru-central1-f availability zone"
+  name           = "subnet-f"
+  zone           = "ru-central1-f"
   network_id     = yandex_vpc_network.redis-and-vm-network.id
   v4_cidr_blocks = [local.zone_d_v4_cidr_blocks]
 }
@@ -124,14 +124,14 @@ resource "yandex_mdb_redis_cluster_v2" "redis-cluster" {
     }
 
     host2 = {
-      zone       = "ru-central1-b"
-      subnet_id  = yandex_vpc_subnet.subnet-b.id
+      zone       = "ru-central1-d"
+      subnet_id  = yandex_vpc_subnet.subnet-d.id
       shard_name = "shard2"
     }
 
     host3 = {
-      zone       = "ru-central1-d"
-      subnet_id  = yandex_vpc_subnet.subnet-d.id
+      zone       = "ru-central1-f"
+      subnet_id  = yandex_vpc_subnet.subnet-f.id
       shard_name = "shard3"
     }
   }
